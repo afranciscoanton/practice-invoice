@@ -30,7 +30,7 @@ export function AdjustmentsTable({ adjustments }: AdjustmentsTableProps) {
         onChange={setQuery}
       />
 
-      <table className={styles.table}>
+      <table className={styles.table} aria-labelledby="adjustments-title">
         <thead>
           <tr className={styles.headerRow}>
             <th scope="col" className="type-body-bold">

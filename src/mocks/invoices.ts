@@ -1,5 +1,5 @@
 import { dollars } from '../domain/money'
-import type { EmployeeLine, Invoice } from '../domain/types'
+import type { Adjustment, EmployeeLine, Invoice } from '../domain/types'
 
 const MAY: { start: string; end: string } = { start: '2021-05-01', end: '2021-05-31' }
 
@@ -61,4 +61,79 @@ export const fullCoverageInvoice: Invoice = {
     fullMonth('jane', 'Jane Johnson', 12.23, 'hourly'),
   ],
   adjustments: DESIGN_ADJUSTMENTS,
+}
+
+/**
+ * Frame 118:17166 — "This month partial coverage". Jonathan Jackson's
+ * coverage starts May 17; his $8.23 is already prorated. Total $49.99.
+ */
+export const partialCoverageInvoice: Invoice = {
+  ...BASE_INVOICE,
+  employees: [
+    {
+      id: 'jonathan',
+      name: 'Jonathan Jackson',
+      billingGroupId: 'hourly',
+      premiumLines: [
+        {
+          id: 'jonathan-may',
+          label: 'This month',
+          period: { start: '2021-05-17', end: '2021-05-31' },
+          amount: dollars(8.23),
+          partialCoverage: { coverageStart: '2021-05-17' },
+        },
+      ],
+      coverage: {
+        effective: { start: '2021-05-17', end: '2021-05-31' },
+        benefits: STANDARD_BENEFITS,
+        tier: 'Family',
+      },
+    },
+    fullMonth('jason', 'Jason Jefferson', 12.23, 'salaried'),
+    fullMonth('jane', 'Jane Johnson', 12.23, 'hourly'),
+  ],
+  adjustments: DESIGN_ADJUSTMENTS,
+}
+
+const ADMIN_FEE: Adjustment = DESIGN_ADJUSTMENTS[1]
+
+/** Not in Figma. Credits exceed the premium: $32.69 + $8.65 – $53.34 = –$12.00. */
+export const creditInvoice: Invoice = {
+  ...fullCoverageInvoice,
+  adjustments: [
+    {
+      id: 'april-refund',
+      type: 'Adjustment',
+      memo: 'Prior-period credit — April premium refund after plan change.',
+      amount: dollars(-53.34),
+    },
+    ADMIN_FEE,
+  ],
+}
+
+/** Not in Figma. Credits exactly cancel the premium: $32.69 + $8.65 – $41.34 = $0.00. */
+export const zeroTotalInvoice: Invoice = {
+  ...fullCoverageInvoice,
+  adjustments: [
+    {
+      id: 'april-overpayment',
+      type: 'Adjustment',
+      memo: 'Prior-period credit — April overpayment.',
+      amount: dollars(-41.34),
+    },
+    ADMIN_FEE,
+  ],
+}
+
+export const SCENARIOS = {
+  'full-coverage': { label: 'Full coverage', invoice: fullCoverageInvoice },
+  'partial-coverage': { label: 'Partial coverage', invoice: partialCoverageInvoice },
+  credit: { label: 'Credit (–$12.00)', invoice: creditInvoice },
+  'zero-total': { label: 'Zero total ($0.00)', invoice: zeroTotalInvoice },
+} as const satisfies Record<string, { label: string; invoice: Invoice }>
+
+export type ScenarioId = keyof typeof SCENARIOS
+
+export function isScenarioId(value: string | null): value is ScenarioId {
+  return value !== null && value in SCENARIOS
 }
