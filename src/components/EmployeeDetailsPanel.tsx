@@ -17,13 +17,17 @@ interface EmployeeDetailsPanelProps {
   employee: EmployeeLine
 }
 
-/** Expanded row: "This month - Full coverage" / "This month - Partial coverage". */
+/**
+ * Expanded row: "This month - Full coverage" / "This month - Partial coverage".
+ * "Premium details" and "Coverage details" use the H4 token; Figma sets them
+ * in Futura Bold 16, which is being fixed in the design.
+ */
 export function EmployeeDetailsPanel({ id, employee }: EmployeeDetailsPanelProps) {
   const { coverage } = employee
   return (
     <div id={id} className={styles.panel} role="region" aria-label={`Details for ${employee.name}`}>
       <div className={styles.group}>
-        <h3 className={`type-subheading ${styles.subheading}`}>Premium details</h3>
+        <h3 className={`type-h4 ${styles.subheading}`}>Premium details</h3>
         {employee.premiumLines.map((line) => (
           <div
             key={line.id}
@@ -42,7 +46,7 @@ export function EmployeeDetailsPanel({ id, employee }: EmployeeDetailsPanelProps
         ))}
       </div>
 
-      <h3 className={`type-subheading ${styles.subheading}`}>Coverage details</h3>
+      <h3 className={`type-h4 ${styles.subheading}`}>Coverage details</h3>
 
       <div className={styles.coverage}>
         <p className={styles.effective}>

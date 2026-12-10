@@ -58,13 +58,6 @@
   /* Smaller, bold: Raleway Bold 12 / 1.6 */
   --type-smaller-bold: 700 12px / 1.6 var(--font-family-body);
 
-  /*
-   * "Premium details" and "Coverage details" are set in Futura Bold 16 / 1.5
-   * in Figma, which isn't a type variable. They use the heading family at
-   * that size. This is flagged in the PR.
-   */
-  --type-subheading: 700 16px / 1.5 var(--font-family-heading);
-
   /* ---- Measured from the frames (no Figma variables exist) ------------ */
   --space-4: 4px;
   --space-8: 8px;
