@@ -1,0 +1,76 @@
+/* Measured from "Non Employee related adjustments" (785 wide, table 782). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.title {
+  color: var(--color-primary-pine-green);
+}
+
+.table {
+  width: 782px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Columns: type 0, memo 210, amount 683 (from the table's left edge). */
+.table th:nth-child(1) {
+  width: 210px;
+}
+.table th:nth-child(2) {
+  width: 473px;
+}
+
+.headerRow th {
+  height: 45px;
+  padding: var(--space-4) 0 0;
+  border-bottom: 1px solid var(--color-neutral-400);
+  color: var(--color-neutral-700);
+  text-align: left;
+  vertical-align: top;
+}
+
+.headerCell {
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.headerCell > span[aria-hidden] {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.amountHeader {
+  gap: 11px;
+}
+
+.row td {
+  padding: var(--space-16) 0;
+  vertical-align: top;
+}
+
+.row + .row td {
+  border-top: 1px solid var(--color-neutral-400);
+}
+
+.row .type {
+  padding-left: 2px;
+  color: var(--color-primary-pine-green);
+}
+
+.row .memo {
+  padding-right: 29px;
+  color: var(--color-neutral-800);
+}
+
+/* Fixes the design's "$8.6 / 5" wrap: amounts stay on one line. */
+.amount {
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--color-neutral-700);
+}

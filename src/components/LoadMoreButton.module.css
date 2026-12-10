@@ -1,0 +1,7 @@
+.button {
+  align-self: center;
+  padding: var(--space-12) 20px;
+  border: 1px solid var(--color-primary-eucalyptus);
+  border-radius: var(--radius-card);
+  color: var(--color-primary-eucalyptus);
+}

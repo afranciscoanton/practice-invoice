@@ -1,0 +1,16 @@
+/* Vertical rhythm measured from frame 118:17071. */
+.page {
+  min-width: var(--layout-page-width);
+}
+
+.main {
+  padding: 45px 0 64px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: var(--layout-content-width);
+  margin: 45px auto 0;
+}

@@ -1,0 +1,181 @@
+/* Measured from "Payment auth horizontal" (935 x 278). */
+.card {
+  width: var(--layout-payment-card-width);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) 34px;
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  color: var(--color-primary-pine-green);
+}
+
+.creditMessage {
+  margin-top: var(--space-16);
+  color: var(--color-neutral-900);
+}
+
+.body {
+  display: flex;
+  margin-top: 20px;
+}
+
+/* ---- Left column (391px) ------------------------------------------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 391px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.label {
+  color: var(--color-neutral-700);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+}
+
+.select {
+  width: 100%;
+  height: 36px;
+  padding: 0 110px 0 var(--space-8);
+  border: 1px solid var(--color-neutral-500);
+  border-radius: var(--radius-field);
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  appearance: none;
+}
+
+.select:disabled {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-600);
+}
+
+.defaultTag {
+  position: absolute;
+  top: var(--space-8);
+  left: 314px;
+  color: var(--color-neutral-600);
+  pointer-events: none;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  pointer-events: none;
+}
+
+.amountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: var(--space-8);
+}
+
+.radios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-neutral-900);
+}
+
+.radioChecked {
+  flex: none;
+  display: block;
+  color: var(--color-primary-eucalyptus);
+}
+
+.fieldset:disabled .radio {
+  color: var(--color-neutral-600);
+}
+
+.dateBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--color-neutral-900);
+}
+
+/* ---- Divider: 170px tall, 52px after the form, 24px before actions -- */
+.divider {
+  flex: none;
+  width: 1px;
+  height: 170px;
+  margin: 0 23px 0 52px;
+  background: var(--color-neutral-300);
+}
+
+/* ---- Right column (420px) ------------------------------------------ */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 420px;
+  margin-top: 29px;
+}
+
+.payButton {
+  width: 100%;
+  padding: var(--space-12) 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-primary-eucalyptus);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.payButton:disabled {
+  background: var(--color-neutral-300);
+  color: var(--color-neutral-600);
+}
+
+.note {
+  color: var(--color-neutral-700);
+}
+
+.pending {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-card);
+  color: var(--color-neutral-700);
+}
+
+.pendingIcon {
+  margin-top: 1px;
+}
+
+.italic {
+  font-style: italic;
+}

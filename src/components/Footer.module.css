@@ -1,0 +1,19 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-12) var(--space-24);
+  border-top: 1px solid var(--color-neutral-400);
+}
+.legal {
+  color: var(--color-neutral-700);
+}
+.links {
+  display: flex;
+  gap: var(--space-12);
+  white-space: nowrap;
+}
+.links a {
+  color: var(--color-neutral-500);
+  text-decoration: none;
+}
