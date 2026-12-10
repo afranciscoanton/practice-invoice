@@ -48,6 +48,15 @@ describe('Invoice details page', () => {
     expect(within(adjustments).getByText('–$53.34')).toBeInTheDocument()
   })
 
+  it('shows an empty state when no adjustment matches the filter', async () => {
+    const user = userEvent.setup()
+    openApp()
+    await user.type(screen.getByLabelText('Filter by adjustment type'), 'refund')
+
+    expect(screen.getByText('No adjustments match your filters.')).toBeInTheDocument()
+    expect(screen.getByTestId('invoice-total')).toHaveTextContent('$49.99')
+  })
+
   it('filters rows by billing group without changing the total', async () => {
     const user = userEvent.setup()
     openApp()

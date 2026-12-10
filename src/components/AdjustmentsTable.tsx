@@ -54,7 +54,7 @@ export function AdjustmentsTable({ adjustments }: AdjustmentsTableProps) {
           {visible.length === 0 && (
             <tr className={styles.row}>
               <td colSpan={3} className={`type-body ${styles.empty}`}>
-                No adjustments match your filter.
+                No adjustments match your filters.
               </td>
             </tr>
           )}
