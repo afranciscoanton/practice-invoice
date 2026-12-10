@@ -1,7 +1,4 @@
-/*
- * The design has no tooltip component; this uses only existing tokens.
- * The flag color (#F78B66) lives in the exported SVG, not in a variable.
- */
+/* The design has no tooltip component; this uses only existing tokens. */
 .wrap {
   position: relative;
   display: inline-flex;
@@ -9,6 +6,10 @@
 .trigger {
   display: inline-flex;
   border-radius: var(--radius-field);
+}
+.flag {
+  display: block;
+  color: var(--color-secondary-peach);
 }
 .tooltip {
   position: absolute;

@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import flag from '../assets/icons/flag.svg'
 import type { IsoDate } from '../domain/types'
+import { FlagIcon } from './FlagIcon'
 import { partialCoverageMessage } from './messages'
 import styles from './PartialCoverageFlag.module.css'
 
@@ -16,7 +16,7 @@ export function PartialCoverageFlag({ coverageStart }: { coverageStart: IsoDate 
         aria-label="Partial coverage"
         aria-describedby={tooltipId}
       >
-        <img src={flag} alt="" width={20} height={20} />
+        <FlagIcon className={styles.flag} />
       </span>
       <span id={tooltipId} role="tooltip" className={`type-smaller ${styles.tooltip}`}>
         {partialCoverageMessage(coverageStart)}
