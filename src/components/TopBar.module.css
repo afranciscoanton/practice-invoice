@@ -1,0 +1,22 @@
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 var(--space-24);
+  background: var(--color-white);
+  box-shadow: var(--shadow-bar);
+}
+.back {
+  display: flex;
+}
+.title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-neutral-900);
+}
+.done {
+  color: var(--color-primary-eucalyptus);
+}

@@ -1,0 +1,19 @@
+/* Two arrow_left icons stacked in a 24 x 32 box, 8px apart (Figma "Sort"). */
+.sort {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 32px;
+  flex: none;
+}
+.up,
+.down {
+  position: absolute;
+  left: 0;
+}
+.up {
+  top: 0;
+}
+.down {
+  top: var(--space-8);
+}

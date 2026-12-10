@@ -1,0 +1,125 @@
+/* Measured from "Employee details" (786 wide). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 785px;
+}
+
+.title {
+  color: var(--color-primary-pine-green);
+}
+
+.help {
+  color: var(--color-neutral-900);
+}
+
+.link {
+  color: var(--color-primary-eucalyptus);
+  text-decoration: none;
+}
+
+/* Columns: name 0-542, amount 542-, toggle right-aligned to 783. */
+.headerRow,
+.row {
+  display: grid;
+  grid-template-columns: 542px 1fr auto;
+  align-items: start;
+}
+
+.headerRow {
+  height: 32px;
+  margin-bottom: 9px;
+  padding-left: 1px;
+}
+
+.headerCell {
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+  padding-top: var(--space-4);
+  color: var(--color-neutral-700);
+}
+
+.headerCell > span[aria-hidden] {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.amountHeader {
+  gap: 11px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rowGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  height: 42px;
+  margin-left: 1px;
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-neutral-400);
+}
+
+.name {
+  margin-left: -1px;
+  color: var(--color-primary-pine-green);
+}
+
+.amountCell {
+  position: relative;
+}
+
+.amount {
+  display: inline-flex;
+  color: var(--color-neutral-900);
+}
+
+/* Partial coverage: Linen highlight 93 x 36 behind amount + flag. */
+.amountFlagged {
+  position: absolute;
+  top: -5px;
+  left: -13px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  height: 36px;
+  padding: 5px 13px;
+  border-radius: var(--radius-field);
+  background: var(--color-secondary-linen);
+  color: var(--color-neutral-900);
+}
+
+.toggleCell {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+  color: var(--color-primary-eucalyptus);
+}
+
+.toggle img {
+  margin-top: 1px;
+}
+
+.empty {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-neutral-400);
+  color: var(--color-neutral-700);
+}

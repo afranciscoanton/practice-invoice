@@ -1,0 +1,102 @@
+/* Measured from "This month - Full/Partial coverage" (779 wide). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 779px;
+  margin: 10px 0 0 4px;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--color-neutral-50);
+  overflow: clip;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.subheading {
+  color: var(--color-primary-pine-green);
+}
+
+.premiumRow {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--space-24);
+  color: var(--color-neutral-900);
+}
+
+.partial {
+  background: var(--color-secondary-linen);
+}
+
+.premiumLabel {
+  width: 180px;
+  color: var(--color-primary-pine-green);
+}
+
+.premiumDate {
+  width: 150px;
+}
+
+.premiumAmount {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.effective {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--color-neutral-900);
+}
+
+.effectiveLabel {
+  color: var(--color-neutral-700);
+}
+
+.amounts {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.benefits,
+.tier {
+  display: grid;
+  margin: 0;
+  padding: 10px 0 10px;
+  background: var(--color-neutral-100);
+}
+
+/* Benefit columns start at 29, 158, 255, 395 and 501px. */
+.benefits {
+  grid-template-columns: 129px 97px 140px 106px 1fr;
+  width: 588px;
+  padding-left: 29px;
+}
+
+.tier {
+  flex: 1;
+  padding-left: var(--space-32);
+}
+
+.benefits dt,
+.tier dt {
+  color: var(--color-neutral-700);
+}
+
+.benefits dd,
+.tier dd {
+  margin: 3px 0 0;
+  color: var(--color-primary-pine-green);
+}

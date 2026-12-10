@@ -1,0 +1,86 @@
+/* Measured from "Header and general details" (786 x 406). */
+.header {
+  padding-bottom: 45px;
+  color: var(--color-primary-pine-green);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.wordmark {
+  margin-top: 32px;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-style: normal;
+  color: var(--color-neutral-900);
+  text-align: right;
+}
+
+.email {
+  color: var(--color-primary-eucalyptus);
+}
+
+.employer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.employerName {
+  color: var(--color-primary-pine-green);
+}
+
+.policy {
+  color: var(--color-neutral-700);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 40px;
+  padding: 0 11px;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-24);
+  color: var(--color-primary-pine-green);
+}
+
+.download {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-primary-eucalyptus);
+}
+
+.divider {
+  margin: 20px 3px 0;
+  border: 0;
+  border-top: 1px solid var(--color-neutral-400);
+}
+
+.details {
+  display: flex;
+  gap: 87px;
+  margin: 24px 0 0;
+}
+
+.details dt {
+  color: var(--color-neutral-700);
+}
+
+.details dd {
+  margin: 0;
+  color: var(--color-primary-pine-green);
+}

@@ -1,3 +1,6 @@
+import { fullCoverageInvoice } from './mocks/invoices'
+import { InvoiceDetailsPage } from './pages/InvoiceDetailsPage'
+
 export default function App() {
-  return <main>Bill Preview</main>
+  return <InvoiceDetailsPage invoice={fullCoverageInvoice} role="hr-benefits-admin" />
 }
