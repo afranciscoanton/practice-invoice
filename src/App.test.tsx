@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { READ_ONLY_NOTE } from './components/messages'
 
-function openApp(search = '') {
-  window.history.replaceState(null, '', `/${search}`)
+function openApp(hash = '') {
+  window.history.replaceState(null, '', `/${hash}`)
   return render(<App showSwitcher />)
 }
 
@@ -20,7 +20,7 @@ describe('Invoice details page', () => {
   })
 
   it('opens the scenario and role named in the URL', () => {
-    openApp('?scenario=credit&role=viewer')
+    openApp('#credit--viewer')
     expect(screen.getByTestId('invoice-total')).toHaveTextContent('–$12.00Credit')
     expect(screen.getByRole('status')).toHaveTextContent(
       'No payment due — $12.00 credit will apply to your next invoice.',
@@ -39,11 +39,11 @@ describe('Invoice details page', () => {
     await user.selectOptions(within(switcher).getByLabelText('Scenario'), 'zero-total')
     expect(screen.getByTestId('invoice-total')).toHaveTextContent('$0.00total due')
     expect(screen.getByRole('status')).toHaveTextContent('No payment due.')
-    expect(window.location.search).toBe('?scenario=zero-total&role=viewer')
+    expect(window.location.hash).toBe('#zero-total--viewer')
   })
 
   it('shows negative adjustments with an en dash', () => {
-    openApp('?scenario=credit')
+    openApp('#credit')
     const adjustments = screen.getByRole('table', { name: 'Non employee related adjustments' })
     expect(within(adjustments).getByText('–$53.34')).toBeInTheDocument()
   })
@@ -76,7 +76,7 @@ describe('Invoice details page', () => {
 
   it('flags partial coverage with the proration tooltip', async () => {
     const user = userEvent.setup()
-    openApp('?scenario=partial-coverage')
+    openApp('#partial-coverage')
     const [flag] = screen.getAllByRole('img', { name: 'Partial coverage' })
     expect(flag).toHaveAccessibleDescription('Coverage starts May 17. Amount is prorated.')
 

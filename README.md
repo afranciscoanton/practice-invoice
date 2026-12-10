@@ -11,13 +11,15 @@ npm install
 npm run dev      # http://localhost:5173
 npm test         # unit + component tests
 npm run build    # type-check and production build
+npm run build:review  # production build with the scenario switcher
 ```
 
 ## Scenarios
 
-In development a switcher in the bottom-right corner selects the mock
-scenario and the role. The selection is kept in the URL, so a state can be
-linked directly, for example `/?scenario=credit&role=viewer`.
+In development and in the review build (`npm run build:review`), a
+switcher in the bottom-right corner selects the mock scenario and the role.
+The selection is kept in the URL hash as `#<scenario>--<role>`, so a state
+can be linked directly, for example `#credit--viewer`.
 
 | Scenario           | Total    | Source                    |
 | ------------------ | -------- | ------------------------- |

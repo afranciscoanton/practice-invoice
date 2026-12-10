@@ -1,40 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DevSwitcher } from './components/DevSwitcher'
-import { ROLE_LABELS, type Role } from './domain/types'
-import { isScenarioId, SCENARIOS, type ScenarioId } from './mocks/invoices'
+import { SCENARIOS } from './mocks/invoices'
 import { InvoiceDetailsPage } from './pages/InvoiceDetailsPage'
+import { parseHash, type Selection, toHash } from './selection'
 
-function isRole(value: string | null): value is Role {
-  return value !== null && value in ROLE_LABELS
-}
-
-/** Reads ?scenario=…&role=… so a review link can open a given state. */
-function readParams(): { scenario: ScenarioId; role: Role } {
-  const params = new URLSearchParams(window.location.search)
-  const scenario = params.get('scenario')
-  const role = params.get('role')
-  return {
-    scenario: isScenarioId(scenario) ? scenario : 'full-coverage',
-    role: isRole(role) ? role : 'hr-benefits-admin',
+function writeHash(selection: Selection) {
+  try {
+    window.history.replaceState(null, '', toHash(selection))
+  } catch {
+    // Some sandboxed frames refuse history changes; the page works without it.
   }
 }
 
-function writeParams(scenario: ScenarioId, role: Role) {
-  const params = new URLSearchParams({ scenario, role })
-  window.history.replaceState(null, '', `?${params}`)
-}
-
 interface AppProps {
-  /** Shows the scenario/role switcher. Defaults to on in development builds only. */
+  /** Shows the scenario/role switcher. On in development and in review builds. */
   showSwitcher?: boolean
 }
 
-export default function App({ showSwitcher = import.meta.env.DEV }: AppProps) {
-  const [{ scenario, role }, setSelection] = useState(readParams)
+const SWITCHER_DEFAULT = import.meta.env.DEV || import.meta.env.VITE_SHOW_SWITCHER === 'true'
 
-  function select(next: { scenario: ScenarioId; role: Role }) {
+export default function App({ showSwitcher = SWITCHER_DEFAULT }: AppProps) {
+  const [selection, setSelection] = useState(() => parseHash(window.location.hash))
+  const { scenario, role } = selection
+
+  useEffect(() => {
+    const onHashChange = () => setSelection(parseHash(window.location.hash))
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function select(next: Selection) {
     setSelection(next)
-    writeParams(next.scenario, next.role)
+    writeHash(next)
   }
 
   return (
