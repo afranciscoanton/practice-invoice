@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import arrowLeft from '../assets/icons/arrow-left.svg'
 import info from '../assets/icons/info.svg'
-import radioChecked from '../assets/icons/radio-checked.svg'
 import radioUnchecked from '../assets/icons/radio-unchecked.svg'
 import { formatDate } from '../domain/dates'
 import type { PaymentState } from '../domain/invoice'
@@ -9,6 +8,7 @@ import { formatMoney } from '../domain/money'
 import type { IsoDate, PaymentAccount } from '../domain/types'
 import { Icon } from './Icon'
 import { creditMessage, READ_ONLY_NOTE } from './messages'
+import { RadioCheckedIcon } from './RadioCheckedIcon'
 import styles from './PaymentAuthorization.module.css'
 
 interface PaymentAuthorizationProps {
@@ -72,7 +72,7 @@ export function PaymentAuthorization({
               <div className={styles.radios}>
                 <label className={styles.radio}>
                   <input type="radio" name="amount" value="total" defaultChecked className="sr-only" />
-                  <Icon src={radioChecked} />
+                  <RadioCheckedIcon className={styles.radioChecked} />
                   <span className="type-body">
                     Total amount due: <strong className="type-body-bold">{total}</strong>
                   </span>

@@ -108,6 +108,12 @@
   color: var(--color-neutral-900);
 }
 
+.radioChecked {
+  flex: none;
+  display: block;
+  color: var(--color-primary-eucalyptus);
+}
+
 .fieldset:disabled .radio {
   color: var(--color-neutral-600);
 }
