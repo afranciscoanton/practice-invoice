@@ -1,0 +1,85 @@
+/*
+ * Design tokens from the Figma file "Bill-payment"
+ * (frames 118:17071 and 118:17166).
+ *
+ * Colors and type styles are the file's Figma variables, named as in Figma.
+ * The file has no spacing, radius or shadow variables; those values are
+ * measured from the frames, so they're grouped separately below.
+ */
+
+:root {
+  /* ---- Color variables ---------------------------------------------- */
+  --color-primary-pine-green: #214e41; /* Primary/Pine green */
+  --color-primary-eucalyptus: #43806c; /* Primary/Eucalyptus */
+  --color-secondary-linen: #fff7ec; /* Secondary/Linen */
+  --color-ui-focus-blue: #0e85f3; /* UI/Focus blue */
+
+  --color-neutral-50: #fafafa; /* Neutral/Neutral-50 */
+  --color-neutral-100: #f5f5f5; /* Neutral/Neutral-100 */
+  --color-neutral-300: #e0e0e0; /* Neutral/Neutral-300 */
+  --color-neutral-400: #e0e0e0; /* Neutral/Neutral-400 (same value as 300 in Figma) */
+  --color-neutral-500: #9e9e9e; /* Neutral/Neutral-500 */
+  --color-neutral-600: #757575; /* Neutral/Neutral-600 */
+  --color-neutral-700: #616161; /* Neutral/Neutral-700 */
+  --color-neutral-800: #424242; /* Neutral/Neutral-800 */
+  --color-neutral-900: #212121; /* Neutral/Neutral-900 */
+
+  /* White is a raw fill in the design (cards, bars, fields), not a variable. */
+  --color-white: #ffffff;
+
+  /* ---- Type variables -------------------------------------------------- */
+  /*
+   * Euclid Circular A is a commercial font and isn't bundled. Browsers that
+   * don't have it installed use the fallback stack. Raleway is bundled
+   * through @fontsource.
+   */
+  --font-family-heading: 'Euclid Circular A', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-family-body: 'Raleway', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* H1: Euclid Circular A Bold 40 / 1.3 */
+  --type-h1: 700 40px / 1.3 var(--font-family-heading);
+  /* H3: Euclid Circular A Bold 24 / 1.5 */
+  --type-h3: 700 24px / 1.5 var(--font-family-heading);
+  /* H4: Euclid Circular A Bold 20 / 1.5 */
+  --type-h4: 700 20px / 1.5 var(--font-family-heading);
+  /* Body: Raleway Regular 16 / 1.5 */
+  --type-body: 400 16px / 1.5 var(--font-family-body);
+  /* Body, bold: Raleway Bold 16 / 1.5 */
+  --type-body-bold: 700 16px / 1.5 var(--font-family-body);
+  /* Small: Raleway Regular 14 / 1.5 */
+  --type-small: 400 14px / 1.5 var(--font-family-body);
+  /* Small, bold: Raleway Bold 14 / 1.5 */
+  --type-small-bold: 700 14px / 1.5 var(--font-family-body);
+  /* Smaller: Raleway Regular 12 / 1.5 */
+  --type-smaller: 400 12px / 1.5 var(--font-family-body);
+  /* Smaller, bold: Raleway Bold 12 / 1.6 */
+  --type-smaller-bold: 700 12px / 1.6 var(--font-family-body);
+
+  /*
+   * "Premium details" and "Coverage details" are set in Futura Bold 16 / 1.5
+   * in Figma, which isn't a type variable. They use the heading family at
+   * that size. This is flagged in the PR.
+   */
+  --type-subheading: 700 16px / 1.5 var(--font-family-heading);
+
+  /* ---- Measured from the frames (no Figma variables exist) ------------ */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  --radius-field: 4px; /* inputs, selects, amount highlight */
+  --radius-card: 8px; /* cards, buttons, expanded panel, info box */
+
+  --shadow-card: 0 1px 3px #0000000d; /* Payment authorization card */
+  --shadow-bar: 0 4px 4px #dce6e580; /* Fullscreen modal top bar */
+
+  --layout-page-width: 1440px;
+  --layout-content-width: 786px;
+  --layout-payment-card-width: 935px;
+}

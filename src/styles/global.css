@@ -1,0 +1,93 @@
+@import '@fontsource/raleway/400.css';
+@import '@fontsource/raleway/400-italic.css';
+@import '@fontsource/raleway/700.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  font: var(--type-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ui-focus-blue);
+  outline-offset: 2px;
+}
+
+img {
+  display: block;
+}
+
+/* Visually hidden text that screen readers still read. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Type styles (one class per Figma type variable) ---------------- */
+.type-h1 {
+  font: var(--type-h1);
+}
+.type-h3 {
+  font: var(--type-h3);
+}
+.type-h4 {
+  font: var(--type-h4);
+}
+.type-body {
+  font: var(--type-body);
+}
+.type-body-bold {
+  font: var(--type-body-bold);
+}
+.type-small {
+  font: var(--type-small);
+}
+.type-small-bold {
+  font: var(--type-small-bold);
+}
+.type-smaller {
+  font: var(--type-smaller);
+}
+.type-smaller-bold {
+  font: var(--type-smaller-bold);
+}
+.type-subheading {
+  font: var(--type-subheading);
+}
